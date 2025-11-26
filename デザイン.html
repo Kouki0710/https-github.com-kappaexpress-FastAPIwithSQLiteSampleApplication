@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>スマート農業サポート - トップ画面 (モック)</title>
+  <style>
+    :root{
+      --bg:#f6f7f8;
+      --card:#ffffff;
+      --accent:#2fa84f; /* green */
+      --muted:#7a7f86;
+      --radius:16px;
+      --shadow: 0 8px 18px rgba(20,20,20,0.06);
+      --gap:18px;
+      font-family: -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#ffffff);
+      -webkit-font-smoothing:antialiased;
+      color:#111;
+      padding:20px;
+      box-sizing:border-box;
+    }
+    .container{
+      max-width:420px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .logo{display:flex;flex-direction:column;}
+    .brand{font-weight:700;font-size:20px;}
+    .subtitle{font-size:12px;color:var(--muted);} 
+
+    /* card */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:var(--gap);
+    }
+    .icon-wrap{
+      width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(47,168,79,0.06);
+      flex-shrink:0;
+    }
+    .card h3{margin:0;font-size:18px;font-weight:700}
+    .card p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* recent list */
+    .section-title{font-size:18px;font-weight:800;margin:4px 4px 10px 4px}
+    .recent-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);margin-bottom:12px}
+    .thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#e9f2ea}
+    .ri-text{flex:1}
+    .ri-text h4{margin:0;font-size:16px}
+    .ri-text p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* floating add button */
+    .fab{position:fixed;right:22px;bottom:26px;width:64px;height:64px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;box-shadow:0 10px 20px rgba(47,168,79,0.22);border:4px solid rgba(255,255,255,0.9)}
+
+    /* responsive tweaks */
+    @media (max-width:440px){
+      body{padding:14px}
+      .container{max-width:100%}
+    }
+
+    /* small helper for mic button on items */
+    .mic-btn{width:44px;height:44px;border-radius:44px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-size:20px;flex-shrink:0}
+
+    /* subtle skeleton/loader */
+    .loader{height:8px;background:linear-gradient(90deg,#eee,#f5f5f5,#eee);border-radius:8px;overflow:hidden}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="brand">スマート農業サポート</div>
+        <div class="subtitle">画像解析 × AI チャット × 音声</div>
+      </div>
+    </header>
+
+    <!-- main actions -->
+    <button class="card" id="diagnoseBtn" aria-label="病害虫を診断する">
+      <div class="icon-wrap">
+        <!-- camera svg -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="20" height="14" rx="3" stroke="var(--accent)" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="3.2" stroke="var(--accent)" stroke-width="1.6" fill="none"/></svg>
+      </div>
+      <div>
+        <h3>病害虫を診断する</h3>
+        <p>写真を撮る / アップロード</p>
+      </div>
+    </button>
+
+    <button class="card" id="chatBtn" aria-label="AIに質問する">
+      <div class="icon-wrap">
+        <!-- chat svg -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z" stroke="var(--accent)" stroke-width="1.6" fill="none"/></svg>
+      </div>
+      <div>
+        <h3>AIに質問する</h3>
+        <p>チャットで質問・相談</p>
+      </div>
+    </button>
+
+    <button class="card" id="voiceBtn" aria-label="音声アシストを使う">
+      <div class="icon-wrap">
+        <!-- mic svg -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z" stroke="var(--accent)" stroke-width="1.6" fill="none"/><path d="M19 11v1a7 7 0 0 1-14 0v-1" stroke="var(--accent)" stroke-width="1.6" fill="none"/></svg>
+      </div>
+      <div>
+        <h3>音声アシストを使う</h3>
+        <p>音声で質問 → 音声回答</p>
+      </div>
+    </button>
+
+    <div class="section-title">最近の診断結果</div>
+
+    <!-- recent items -->
+    <div class="recent-item">
+      <img class="thumb" src="https://images.unsplash.com/photo-1560807707-8cc77767d783?q=80&w=800&auto=format&fit=crop&crop=faces" alt="トマト">
+      <div class="ri-text">
+        <h4>トマト</h4>
+        <p>疑い：葉かび病（軽度）</p>
+      </div>
+      <div style="flex-shrink:0;color:var(--muted);">›</div>
+    </div>
+
+    <div class="recent-item">
+      <img class="thumb" src="https://images.unsplash.com/photo-1592928307853-7d2f96bd3f50?q=80&w=800&auto=format&fit=crop&crop=faces" alt="きゅうり">
+      <div class="ri-text">
+        <h4>きゅうり</h4>
+        <p>疑い：異常なし</p>
+      </div>
+      <div class="mic-btn" title="音声で相談">🔊</div>
+    </div>
+
+    <div style="height:36px"></div>
+  </div>
+
+  <a class="fab" href="#" title="新規記録">＋</a>
+
+  <script>
+    // Small interactions for the mock
+    document.getElementById('diagnoseBtn').addEventListener('click',()=>{
+      alert('病害虫診断（撮影/アップロード）画面へ移動します（モック）');
+    });
+    document.getElementById('chatBtn').addEventListener('click',()=>{
+      alert('AIチャット画面へ移動します（モック）');
+    });
+    document.getElementById('voiceBtn').addEventListener('click',()=>{
+      alert('音声アシストを開始します（モック）');
+    });
+
+    // prevent fab default
+    document.querySelector('.fab').addEventListener('click',(e)=>{e.preventDefault();alert('新規記録を作成します（モック）')});
+  </script>
+</body>
+</html>
